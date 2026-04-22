@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>Multiple Streams of Property Income · Live, 15–17 May 2026 · Progressive Property</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="3 days. London. Free. The framework 50,000+ UK investors have used to build property income that outlives them." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles/site.css" />
+  <link rel="stylesheet" href="styles/motion.css" />
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="components/Hero.jsx"></script>
+  <script type="text/babel" src="components/WhyRoom.jsx"></script>
+  <script type="text/babel" src="components/Marquee.jsx"></script>
+  <script type="text/babel" src="components/Rest.jsx"></script>
+  <script type="text/babel" src="components/Long.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "headlineKey": "legacy",
+      "isLong": false
+    }/*EDITMODE-END*/;
+
+    function App() {
+      const [headlineKey, setHeadlineKey] = React.useState(TWEAK_DEFAULTS.headlineKey);
+      const [isLong, setIsLong] = React.useState(TWEAK_DEFAULTS.isLong);
+      const [tweaksOn, setTweaksOn] = React.useState(false);
+
+      // Persist tweak values
+      const applyEdits = (edits) => {
+        window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+      };
+
+      React.useEffect(() => {
+        // Reflect long mode onto body
+        document.body.classList.toggle('is-long', isLong);
+      }, [isLong]);
+
+      React.useEffect(() => {
+        document.body.classList.toggle('tweaks-on', tweaksOn);
+      }, [tweaksOn]);
+
+      React.useEffect(() => {
+        const handler = (e) => {
+          if (!e.data || typeof e.data !== 'object') return;
+          if (e.data.type === '__activate_edit_mode') setTweaksOn(true);
+          if (e.data.type === '__deactivate_edit_mode') setTweaksOn(false);
+        };
+        window.addEventListener('message', handler);
+        window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+        return () => window.removeEventListener('message', handler);
+      }, []);
+
+      const setHeadlineKeyPersist = (v) => {
+        setHeadlineKey(v);
+        applyEdits({ headlineKey: v });
+        // re-run hero line wrap + re-animate
+        setTimeout(() => window.__motion && window.__motion.rewrapHero(), 60);
+      };
+      const setIsLongPersist = (v) => { setIsLong(v); applyEdits({ isLong: v }); };
+
+      return (
+        <div data-screen-label="MSOPI Landing">
+          <Announce />
+          <Nav />
+          <Hero headlineKey={headlineKey} />
+          <Marquee />
+          <Why />
+          <WhoItsFor />
+          <Strategies />
+          <Room />
+          <Agenda />
+          <Voices />
+          <Host />
+          <FAQ />
+          <Final />
+          <Footer />
+          <Tweaks
+            headlineKey={headlineKey}
+            setHeadlineKey={setHeadlineKeyPersist}
+            isLong={isLong}
+            setIsLong={setIsLongPersist}
+          />
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+  <script src="components/motion.js?v=3"></script>
+</body>
+</html>

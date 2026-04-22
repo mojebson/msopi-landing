@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Progressive Property — Colors & Type
+   Extracted from progressiveproperty.co.uk source CSS (April 2026).
+   ========================================================================== */
+
+/* --- Fonts (Google Fonts, Inter is the canonical UI typeface) ------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* =========================================================
+     COLORS
+     ========================================================= */
+
+  /* Brand — primary */
+  --pp-orange: #FF520B;          /* All CTAs, accent borders, icons, badges */
+  --pp-orange-darker: #E54A0A;   /* For optional orange-on-orange gradient depth */
+  --pp-navy:   #222D57;          /* Dark backgrounds, headings on light */
+
+  /* Brand — accent */
+  --pp-amber:      #FFA733;      /* Secondary pricing tier / secondary plan labels */
+  --pp-green-a:    #1EB236;      /* WhatsApp-style CTA gradient start */
+  --pp-green-b:    #49F877;      /* WhatsApp-style CTA gradient end */
+
+  /* Neutrals */
+  --pp-white:      #FFFFFF;
+  --pp-off-white:  #F8F8F8;      /* Top bar bg, tab content bg */
+  --pp-border-soft: rgba(0, 0, 0, 0.03); /* Subtle card borders */
+  --pp-footer-bg:  #333333;
+  --pp-footer-body: #CCCCCC;
+
+  /* Text */
+  --pp-text-body:  #484848;      /* Used at 0.8 alpha very often */
+  --pp-text-dark:  #161616;      /* Used at 0.8 alpha on light bg headings */
+  --pp-text-muted: rgba(0, 0, 0, 0.6);
+  --pp-text-on-dark: rgba(255, 255, 255, 0.9);
+  --pp-text-on-dark-muted: rgba(255, 255, 255, 0.6);
+  --pp-nav-link:   #777777;      /* Nav links: 13px, uppercase */
+
+  /* Semantic tokens */
+  --pp-bg:           var(--pp-white);
+  --pp-bg-subtle:    var(--pp-off-white);
+  --pp-bg-inverse:   var(--pp-navy);
+  --pp-fg:           var(--pp-text-body);
+  --pp-fg-strong:    var(--pp-navy);
+  --pp-fg-muted:     var(--pp-text-muted);
+  --pp-fg-inverse:   var(--pp-text-on-dark);
+  --pp-accent:       var(--pp-orange);
+  --pp-accent-hover: var(--pp-orange-darker);
+  --pp-border:       var(--pp-border-soft);
+
+  /* =========================================================
+     TYPE
+     ========================================================= */
+  --pp-font-sans: 'Inter', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont,
+                  'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Scale (from source CSS) */
+  --pp-h1:  58px;   /* Hero */
+  --pp-h2:  44px;   /* Section title */
+  --pp-h3:  23px;   /* Card title */
+  --pp-h4:  20px;
+  --pp-h5:  18px;
+  --pp-body: 16px;
+  --pp-body-sm: 14px;
+  --pp-label: 13px;
+  --pp-tiny:  11px;
+
+  /* Weights */
+  --pp-w-normal:    400;
+  --pp-w-medium:    500;
+  --pp-w-semibold:  600;
+  --pp-w-bold:      700;
+  --pp-w-heavy:     800;
+
+  /* Line heights */
+  --pp-lh-tight:   1.1;
+  --pp-lh-snug:    1.25;
+  --pp-lh-body:    2;     /* PP body copy runs generous 2em */
+  --pp-lh-heading: 1.15;
+
+  /* Letter-spacing */
+  --pp-tracking-tightest: -1px;   /* h1, h2 */
+  --pp-tracking-tight:    -0.5px; /* h3 */
+  --pp-tracking-nav:      0.5px;  /* navbar */
+
+  /* =========================================================
+     RADIUS / SHADOW / LAYOUT (for completeness)
+     ========================================================= */
+  --pp-radius-card:     10px;
+  --pp-radius-card-lg:  20px;
+  --pp-radius-btn:      5px;
+  --pp-radius-btn-lg:   10px;
+  --pp-radius-pill:     49px;
+  --pp-radius-modal:    25px;
+  --pp-radius-img:      5px;
+
+  --pp-shadow-card:       rgba(0, 0, 0, 0.27)  0px 0px 20px -4px;
+  --pp-shadow-card-soft:  rgba(21, 27, 54, 0.12) 0px 0px 20px -4px;
+  --pp-shadow-very-soft:  rgba(0, 0, 0, 0.05)   0px 0px 20px -4px;
+  --pp-shadow-heavy:      rgba(21, 27, 54, 1)   0px 0px 20px -4px;
+  --pp-shadow-image:      rgba(0, 0, 0, 0.12)   0px 0px 20px -4px;
+
+  --pp-container:       1170px;
+  --pp-container-wide:  1200px;
+  --pp-container-row:   1140px;
+  --pp-section-y:       70px;
+  --pp-navbar-h:        100px;
+  --pp-col-gap:         20px;
+
+  /* Gradients */
+  --pp-gradient-green: linear-gradient(13deg, #1EB236 0%, #49F877 100%);
+  --pp-gradient-orange: linear-gradient(#FF520B 0%, #E54A0A 100%);
+}
+
+/* ==========================================================================
+   SEMANTIC TYPE STYLES
+   ========================================================================== */
+
+html, body {
+  font-family: var(--pp-font-sans);
+  color: var(--pp-fg);
+  background: var(--pp-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pp-h1, h1.pp {
+  font-family: var(--pp-font-sans);
+  font-size: var(--pp-h1);
+  font-weight: var(--pp-w-bold);
+  letter-spacing: var(--pp-tracking-tightest);
+  line-height: var(--pp-lh-heading);
+  color: var(--pp-white);   /* default hero is on navy */
+  margin: 0;
+}
+
+.pp-h2, h2.pp {
+  font-size: var(--pp-h2);
+  font-weight: var(--pp-w-bold);
+  letter-spacing: var(--pp-tracking-tightest);
+  line-height: var(--pp-lh-heading);
+  color: var(--pp-navy);
+  margin: 0 0 0.4em 0;
+}
+
+.pp-h3, h3.pp {
+  font-size: var(--pp-h3);
+  font-weight: var(--pp-w-bold);
+  letter-spacing: var(--pp-tracking-tight);
+  line-height: var(--pp-lh-tight);
+  color: var(--pp-navy);
+  margin: 0 0 0.5em 0;
+}
+
+.pp-h4, h4.pp {
+  font-size: var(--pp-h4);
+  font-weight: var(--pp-w-bold);
+  line-height: var(--pp-lh-snug);
+  color: var(--pp-navy);
+  margin: 0 0 0.5em 0;
+}
+
+.pp-h5, h5.pp {
+  font-size: var(--pp-h5);
+  font-weight: var(--pp-w-semibold);
+  color: var(--pp-navy);
+  margin: 0 0 0.5em 0;
+}
+
+.pp-body, p.pp {
+  font-size: var(--pp-body);
+  font-weight: var(--pp-w-normal);
+  line-height: var(--pp-lh-body);
+  color: rgba(72, 72, 72, 0.8);
+  margin: 0 0 1em 0;
+}
+
+.pp-body--on-dark {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pp-subtitle {
+  font-size: var(--pp-body);
+  line-height: var(--pp-lh-body);
+  color: rgba(72, 72, 72, 0.8);
+  text-align: center;
+  max-width: 60%;
+  margin: 0 auto 1.5em;
+}
+
+.pp-label {
+  font-size: var(--pp-label);
+  font-weight: var(--pp-w-semibold);
+  color: var(--pp-text-body);
+  letter-spacing: 0.2px;
+}
+
+.pp-tiny {
+  font-size: var(--pp-tiny);
+  font-weight: var(--pp-w-bold);
+  text-transform: none;
+}
+
+.pp-nav-link {
+  font-size: var(--pp-label);
+  font-weight: var(--pp-w-semibold);
+  color: var(--pp-nav-link);
+  letter-spacing: var(--pp-tracking-nav);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Heading sits on dark bg */
+.on-dark .pp-h2,
+.on-dark h2.pp,
+.on-dark .pp-h3,
+.on-dark h3.pp,
+.on-dark .pp-h4,
+.on-dark h4.pp {
+  color: var(--pp-white);
+}

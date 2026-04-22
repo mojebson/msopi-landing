@@ -1,0 +1,278 @@
+/* =========================================================
+   MOTION — tasteful, on-brand: fades, slides, 250ms ease-out
+   No bounces, no springs, no parallax wobble.
+   ========================================================= */
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal--up, .reveal--left, .reveal--right, .reveal--scale {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .marquee__track { animation: none !important; }
+  .announce .dot { animation: none !important; }
+  .seatcard__submit i.arr { animation: none !important; }
+  .hero__title .line { transform: none !important; opacity: 1 !important; }
+  .pulse-ring { animation: none !important; }
+}
+
+/* ----- Scroll reveal base ----- */
+.reveal,
+.reveal--up,
+.reveal--left,
+.reveal--right,
+.reveal--scale {
+  opacity: 0;
+  transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
+}
+.reveal--up    { transform: translateY(28px); }
+.reveal--left  { transform: translateX(-28px); }
+.reveal--right { transform: translateX(28px); }
+.reveal--scale { transform: scale(.96); }
+.reveal.in,
+.reveal--up.in,
+.reveal--left.in,
+.reveal--right.in,
+.reveal--scale.in {
+  opacity: 1; transform: none;
+}
+/* staggered children */
+.reveal-stagger > * { opacity: 0; transform: translateY(20px);
+  transition: opacity .6s ease-out, transform .6s ease-out; }
+.reveal-stagger.in > * { opacity: 1; transform: none; }
+.reveal-stagger.in > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.in > *:nth-child(2) { transition-delay: 80ms; }
+.reveal-stagger.in > *:nth-child(3) { transition-delay: 160ms; }
+.reveal-stagger.in > *:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger.in > *:nth-child(5) { transition-delay: 320ms; }
+.reveal-stagger.in > *:nth-child(6) { transition-delay: 400ms; }
+.reveal-stagger.in > *:nth-child(7) { transition-delay: 480ms; }
+.reveal-stagger.in > *:nth-child(8) { transition-delay: 560ms; }
+.reveal-stagger.in > *:nth-child(9) { transition-delay: 640ms; }
+.reveal-stagger.in > *:nth-child(10) { transition-delay: 720ms; }
+.reveal-stagger.in > *:nth-child(11) { transition-delay: 800ms; }
+.reveal-stagger.in > *:nth-child(12) { transition-delay: 880ms; }
+
+/* ----- Hero title line-by-line rise ----- */
+.hero__title .line {
+  display: block; overflow: hidden;
+}
+.hero__title .line > span {
+  display: inline-block; transform: translateY(110%); opacity: 0;
+  transition: transform .9s cubic-bezier(.22,.61,.36,1), opacity .9s ease-out;
+}
+.hero.in .hero__title .line > span { transform: translateY(0); opacity: 1; }
+.hero.in .hero__title .line:nth-child(1) > span { transition-delay: 80ms; }
+.hero.in .hero__title .line:nth-child(2) > span { transition-delay: 200ms; }
+.hero.in .hero__title .line:nth-child(3) > span { transition-delay: 320ms; }
+.hero.in .hero__title .line:nth-child(4) > span { transition-delay: 440ms; }
+
+.hero__eyebrow, .hero__lede, .hero__signals, .hero__card {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .7s ease-out, transform .7s ease-out;
+}
+.hero.in .hero__eyebrow { opacity: 1; transform: none; transition-delay: 0ms; }
+.hero.in .hero__lede    { opacity: 1; transform: none; transition-delay: 520ms; }
+.hero.in .hero__signals { opacity: 1; transform: none; transition-delay: 600ms; }
+.hero.in .hero__card    { opacity: 1; transform: translateY(0); transition-delay: 280ms; }
+
+/* ----- Seat card subtle float on load ----- */
+.seatcard__pricetag {
+  animation: tag-in .8s ease-out .9s both;
+}
+@keyframes tag-in {
+  0%   { transform: rotate(-15deg) scale(.6); opacity: 0; }
+  70%  { transform: rotate(8deg) scale(1.08); opacity: 1; }
+  100% { transform: rotate(4deg) scale(1); opacity: 1; }
+}
+
+/* Seat bar fills in */
+.seatcard__seats .bar::after {
+  width: 0;
+  animation: fill-bar 1.8s cubic-bezier(.22,.61,.36,1) .4s forwards;
+}
+@keyframes fill-bar { to { width: var(--fill, 82%); } }
+
+/* CTA arrow gentle nudge every few seconds */
+.seatcard__submit i.arr,
+.final__cta i.arr {
+  animation: nudge 2.8s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  70% { transform: translateX(6px); }
+  80% { transform: translateX(0); }
+  90% { transform: translateX(4px); }
+}
+
+/* ----- Pulse ring on hero eyebrow pip ----- */
+.hero__eyebrow .pip { position: relative; }
+.hero__eyebrow .pip::before {
+  content: ''; position: absolute; inset: -4px;
+  border-radius: 50%; border: 1.5px solid #FF520B;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(.8); opacity: .9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ----- Rolling counter (seats left) ----- */
+.rollnum {
+  display: inline-block; min-width: 1.1em;
+  font-variant-numeric: tabular-nums;
+  transition: transform .25s ease, color .25s ease;
+}
+.rollnum.flash {
+  animation: flash-flip .45s ease-out;
+}
+@keyframes flash-flip {
+  0%   { transform: translateY(-6px); opacity: 0; color: #FF520B; }
+  60%  { transform: translateY(0);    opacity: 1; }
+  100% { transform: none; }
+}
+
+/* ----- Marquee (logo / proof strip) ----- */
+.marquee {
+  background: #fff; color: #161616;
+  border-top: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  overflow: hidden; position: relative;
+  padding: 22px 0;
+}
+.marquee::before, .marquee::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2;
+  pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(90deg, #fff, transparent); }
+.marquee::after  { right: 0; background: linear-gradient(270deg, #fff, transparent); }
+.marquee__track {
+  display: flex; gap: 60px; width: max-content;
+  animation: marquee 44s linear infinite;
+  align-items: center;
+}
+.marquee__item {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
+  color: rgba(22,22,22,.55); white-space: nowrap;
+}
+.marquee__item i { color: #FF520B; font-size: 14px; }
+.marquee__item b { color: #161616; font-weight: 800; letter-spacing: 0; text-transform: none; font-size: 14px; }
+.marquee__dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(0,0,0,.2); }
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+/* ----- Testimonial card float on reveal ----- */
+.voice {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease-out, transform .6s ease-out, box-shadow .25s ease;
+}
+.voice.in { opacity: 1; transform: translateY(0); }
+
+/* ----- Collage photo fade+rise ----- */
+.photo {
+  opacity: 0; transform: translateY(24px) scale(.98);
+  transition: opacity .7s ease-out, transform .7s ease-out, box-shadow .3s;
+}
+.photo.in { opacity: 1; transform: none; }
+.photo:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+
+/* ----- Why statement word-by-word dim-up ----- */
+.why__statement .mute, .why__statement em {
+  transition: color .5s ease, opacity .5s ease;
+}
+
+/* ----- Ticker: live "just reserved" pop ----- */
+.ticker {
+  position: fixed; left: 24px; bottom: 24px; z-index: 50;
+  background: rgba(22,22,22,.95); color: #fff;
+  border-radius: 10px; padding: 12px 16px 12px 14px;
+  font-size: 12.5px; line-height: 1.5;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06);
+  display: flex; align-items: center; gap: 12px;
+  max-width: 320px;
+  transform: translateY(120%); opacity: 0;
+  transition: transform .5s cubic-bezier(.22,.61,.36,1), opacity .4s ease-out;
+  pointer-events: none;
+}
+.ticker.in { transform: translateY(0); opacity: 1; }
+.ticker__avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #FF520B, #E54A0A);
+  color: #fff; font-weight: 800; font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; letter-spacing: -.3px;
+}
+.ticker__who b { color: #FF520B; font-weight: 700; }
+.ticker__sub { color: rgba(255,255,255,.55); font-size: 11px; letter-spacing: .2px; margin-top: 2px; }
+body.tweaks-on .ticker { left: auto; right: 380px; bottom: 24px; } /* stay clear of tweaks panel */
+@media (max-width: 640px) {
+  .ticker { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  body.tweaks-on .ticker { display: none; }
+}
+
+/* ----- Star fill-in for testimonials ----- */
+.voice__stars { position: relative; display: inline-block; }
+.voice.in .voice__stars { animation: stars-in .8s ease-out .1s both; }
+@keyframes stars-in {
+  0% { letter-spacing: 12px; opacity: 0; }
+  100% { letter-spacing: 2px; opacity: 1; }
+}
+
+/* ----- Mark (big quote ") gentle draw-in ----- */
+.feature-quote__body .mark {
+  display: inline-block;
+  transform-origin: left bottom;
+}
+.feature-quote.in .feature-quote__body .mark {
+  animation: mark-in .9s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes mark-in {
+  0% { transform: translateY(20px) scale(.8); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ----- Progress bar at top (reading position) ----- */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: #FF520B; width: 0%;
+  z-index: 60; transition: width .08s linear;
+  box-shadow: 0 0 12px rgba(255,82,11,.6);
+}
+
+/* ----- Final CTA background subtle drift ----- */
+.final::before {
+  animation: glow-drift 14s ease-in-out infinite alternate;
+}
+@keyframes glow-drift {
+  0%   { transform: translate(-5%, 3%); opacity: .85; }
+  100% { transform: translate(6%, -4%); opacity: 1; }
+}
+
+/* ----- Host orange border breathing on quote ----- */
+.host__quote {
+  position: relative;
+}
+.host.in .host__quote::before {
+  content: ''; position: absolute; left: -3px; top: 0; bottom: 0; width: 3px;
+  background: #FF520B;
+  transform-origin: top;
+  animation: rule-grow .8s ease-out .2s both;
+}
+@keyframes rule-grow {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+.host.in .host__quote { border-left-color: transparent; }
+
+/* ----- Day card slide-in ----- */
+.day {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .7s ease-out, transform .7s ease-out;
+}
+.day.in { opacity: 1; transform: none; }
+.day.in:nth-child(2) { transition-delay: 120ms; }
+.day.in:nth-child(3) { transition-delay: 240ms; }

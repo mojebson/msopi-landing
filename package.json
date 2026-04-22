@@ -1,0 +1,15 @@
+{
+  "name": "msopi-landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MSOPI Landing Page prototype — Progressive Property",
+  "scripts": {
+    "start": "serve -s . -l ${PORT:-3000}"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
